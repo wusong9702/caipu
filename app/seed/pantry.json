@@ -1,0 +1,82 @@
+[
+  {
+    "material_id": "P001",
+    "name": "鸡蛋",
+    "category": "蛋奶",
+    "qty": 6,
+    "unit": "个",
+    "expiry": "",
+    "note": "初始示例，请按实际库存修改",
+    "updated_at": ""
+  },
+  {
+    "material_id": "P002",
+    "name": "西红柿",
+    "category": "蔬菜",
+    "qty": 3,
+    "unit": "个",
+    "expiry": "",
+    "note": "初始示例，请按实际库存修改",
+    "updated_at": ""
+  },
+  {
+    "material_id": "P003",
+    "name": "豆腐",
+    "category": "豆制品",
+    "qty": 1,
+    "unit": "盒",
+    "expiry": "",
+    "note": "初始示例，请按实际库存修改",
+    "updated_at": ""
+  },
+  {
+    "material_id": "P004",
+    "name": "土豆",
+    "category": "蔬菜",
+    "qty": 2,
+    "unit": "个",
+    "expiry": "",
+    "note": "初始示例，请按实际库存修改",
+    "updated_at": ""
+  },
+  {
+    "material_id": "P005",
+    "name": "鸡胸肉",
+    "category": "其他",
+    "qty": 300,
+    "unit": "克",
+    "expiry": "",
+    "note": "初始示例，请按实际库存修改",
+    "updated_at": ""
+  },
+  {
+    "material_id": "P006",
+    "name": "大米",
+    "category": "主食",
+    "qty": 500,
+    "unit": "克",
+    "expiry": "",
+    "note": "初始示例，请按实际库存修改",
+    "updated_at": ""
+  },
+  {
+    "material_id": "P007",
+    "name": "生抽",
+    "category": "调味料",
+    "qty": 1,
+    "unit": "瓶",
+    "expiry": "",
+    "note": "初始示例，请按实际库存修改",
+    "updated_at": ""
+  },
+  {
+    "material_id": "P008",
+    "name": "食用油",
+    "category": "调味料",
+    "qty": 1,
+    "unit": "瓶",
+    "expiry": "",
+    "note": "初始示例，请按实际库存修改",
+    "updated_at": ""
+  }
+]

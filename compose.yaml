@@ -1,0 +1,25 @@
+services:
+  fangdong-shidan:
+    build: .
+    image: fangdong-shidan:latest
+    container_name: fangdong-shidan
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8573}:8573"
+    environment:
+      TZ: "${TZ:-Asia/Shanghai}"
+      HOST: "0.0.0.0"
+      PORT: "8573"
+      DATA_DIR: /data
+      ADMIN_USER: "${ADMIN_USER:-admin}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?请先设置 ADMIN_PASSWORD（至少 8 位）}"
+      SECURE_COOKIE: "${SECURE_COOKIE:-false}"
+      TRUST_PROXY: "${TRUST_PROXY:-false}"
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8573/api/health',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

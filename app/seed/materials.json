@@ -1,0 +1,866 @@
+[
+  {
+    "id": "M001",
+    "name": "大米",
+    "category": "主食",
+    "form": "米",
+    "storage": "密封阴凉处保存",
+    "staple": true
+  },
+  {
+    "id": "M002",
+    "name": "面粉",
+    "category": "主食",
+    "form": "粉",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M003",
+    "name": "糯米",
+    "category": "主食",
+    "form": "米",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M004",
+    "name": "面条",
+    "category": "主食",
+    "form": "干面",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M005",
+    "name": "河粉",
+    "category": "主食",
+    "form": "鲜河粉",
+    "storage": "冷藏并尽快食用",
+    "staple": false
+  },
+  {
+    "id": "M006",
+    "name": "粉丝",
+    "category": "主食",
+    "form": "干粉丝",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M007",
+    "name": "鸡蛋",
+    "category": "蛋奶",
+    "form": "鲜蛋",
+    "storage": "冷藏保存",
+    "staple": true
+  },
+  {
+    "id": "M008",
+    "name": "牛奶",
+    "category": "蛋奶",
+    "form": "鲜奶",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M009",
+    "name": "豆腐",
+    "category": "豆制品",
+    "form": "北豆腐/嫩豆腐",
+    "storage": "清水浸泡冷藏",
+    "staple": true
+  },
+  {
+    "id": "M010",
+    "name": "油面筋",
+    "category": "豆制品",
+    "form": "干货",
+    "storage": "冷藏或冷冻",
+    "staple": false
+  },
+  {
+    "id": "M011",
+    "name": "豆干",
+    "category": "豆制品",
+    "form": "白豆干",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M012",
+    "name": "豆芽",
+    "category": "蔬菜",
+    "form": "鲜豆芽",
+    "storage": "冷藏并尽快食用",
+    "staple": false
+  },
+  {
+    "id": "M013",
+    "name": "西红柿",
+    "category": "蔬菜",
+    "form": "鲜果",
+    "storage": "阴凉通风处",
+    "staple": true
+  },
+  {
+    "id": "M014",
+    "name": "土豆",
+    "category": "蔬菜",
+    "form": "鲜薯",
+    "storage": "避光阴凉处",
+    "staple": true
+  },
+  {
+    "id": "M015",
+    "name": "白萝卜",
+    "category": "蔬菜",
+    "form": "鲜根茎",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M016",
+    "name": "黄瓜",
+    "category": "蔬菜",
+    "form": "鲜瓜",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M017",
+    "name": "生菜",
+    "category": "蔬菜",
+    "form": "叶菜",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M018",
+    "name": "青菜",
+    "category": "蔬菜",
+    "form": "叶菜",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M019",
+    "name": "蒜苗",
+    "category": "蔬菜",
+    "form": "青蒜",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M020",
+    "name": "青蒜",
+    "category": "蔬菜",
+    "form": "青蒜",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M021",
+    "name": "青椒",
+    "category": "蔬菜",
+    "form": "鲜椒",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M022",
+    "name": "螺丝椒",
+    "category": "蔬菜",
+    "form": "鲜椒",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M023",
+    "name": "小米辣",
+    "category": "蔬菜",
+    "form": "鲜椒",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M024",
+    "name": "四季豆",
+    "category": "蔬菜",
+    "form": "鲜豆",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M025",
+    "name": "春笋",
+    "category": "蔬菜",
+    "form": "鲜笋",
+    "storage": "焯水后冷冻",
+    "staple": false
+  },
+  {
+    "id": "M026",
+    "name": "冬笋",
+    "category": "蔬菜",
+    "form": "鲜笋",
+    "storage": "焯水后冷冻",
+    "staple": false
+  },
+  {
+    "id": "M027",
+    "name": "竹笋",
+    "category": "蔬菜",
+    "form": "鲜笋",
+    "storage": "焯水后冷冻",
+    "staple": false
+  },
+  {
+    "id": "M028",
+    "name": "蒲菜",
+    "category": "蔬菜",
+    "form": "水生蔬菜",
+    "storage": "冷藏并尽快食用",
+    "staple": false
+  },
+  {
+    "id": "M029",
+    "name": "荸荠",
+    "category": "蔬菜",
+    "form": "鲜球茎",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M030",
+    "name": "莼菜",
+    "category": "蔬菜",
+    "form": "瓶装或鲜品",
+    "storage": "按包装冷藏",
+    "staple": false
+  },
+  {
+    "id": "M031",
+    "name": "木耳",
+    "category": "干货",
+    "form": "干木耳",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M032",
+    "name": "香菇",
+    "category": "干货",
+    "form": "干香菇",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M033",
+    "name": "海带",
+    "category": "干货",
+    "form": "干海带",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M034",
+    "name": "虾皮",
+    "category": "干货",
+    "form": "干虾皮",
+    "storage": "密封冷冻更佳",
+    "staple": false
+  },
+  {
+    "id": "M035",
+    "name": "猪里脊",
+    "category": "肉类",
+    "form": "鲜肉",
+    "storage": "冷藏 1—2 天或冷冻",
+    "staple": false
+  },
+  {
+    "id": "M036",
+    "name": "猪前腿肉",
+    "category": "肉类",
+    "form": "鲜肉",
+    "storage": "冷藏 1—2 天或冷冻",
+    "staple": false
+  },
+  {
+    "id": "M037",
+    "name": "五花肉",
+    "category": "肉类",
+    "form": "带皮鲜肉",
+    "storage": "冷藏 1—2 天或冷冻",
+    "staple": false
+  },
+  {
+    "id": "M038",
+    "name": "二刀肉",
+    "category": "肉类",
+    "form": "带皮鲜肉",
+    "storage": "冷藏 1—2 天或冷冻",
+    "staple": false
+  },
+  {
+    "id": "M039",
+    "name": "猪肋排",
+    "category": "肉类",
+    "form": "鲜排骨",
+    "storage": "冷藏 1—2 天或冷冻",
+    "staple": false
+  },
+  {
+    "id": "M040",
+    "name": "猪肉末",
+    "category": "肉类",
+    "form": "肉馅",
+    "storage": "冷藏并尽快食用",
+    "staple": false
+  },
+  {
+    "id": "M041",
+    "name": "牛肉",
+    "category": "肉类",
+    "form": "鲜牛肉",
+    "storage": "冷藏 1—2 天或冷冻",
+    "staple": false
+  },
+  {
+    "id": "M042",
+    "name": "牛里脊",
+    "category": "肉类",
+    "form": "鲜牛肉",
+    "storage": "冷藏 1—2 天或冷冻",
+    "staple": false
+  },
+  {
+    "id": "M043",
+    "name": "牛腱",
+    "category": "肉类",
+    "form": "鲜牛肉",
+    "storage": "冷藏或冷冻",
+    "staple": false
+  },
+  {
+    "id": "M044",
+    "name": "鸡腿肉",
+    "category": "肉类",
+    "form": "去骨鲜肉",
+    "storage": "冷藏并尽快食用",
+    "staple": false
+  },
+  {
+    "id": "M045",
+    "name": "三黄鸡",
+    "category": "肉类",
+    "form": "整鸡",
+    "storage": "冷藏并尽快食用",
+    "staple": false
+  },
+  {
+    "id": "M046",
+    "name": "鸭腿",
+    "category": "肉类",
+    "form": "鲜鸭腿",
+    "storage": "冷藏并尽快食用",
+    "staple": false
+  },
+  {
+    "id": "M047",
+    "name": "鸽子",
+    "category": "肉类",
+    "form": "整鸽",
+    "storage": "冷藏并尽快食用",
+    "staple": false
+  },
+  {
+    "id": "M048",
+    "name": "腊肉",
+    "category": "腌腊",
+    "form": "腊味",
+    "storage": "阴凉通风或冷藏",
+    "staple": false
+  },
+  {
+    "id": "M049",
+    "name": "腊肠",
+    "category": "腌腊",
+    "form": "腊味",
+    "storage": "阴凉通风或冷藏",
+    "staple": false
+  },
+  {
+    "id": "M050",
+    "name": "腊鱼",
+    "category": "腌腊",
+    "form": "腊味",
+    "storage": "阴凉通风或冷藏",
+    "staple": false
+  },
+  {
+    "id": "M051",
+    "name": "腊鸡",
+    "category": "腌腊",
+    "form": "腊味",
+    "storage": "阴凉通风或冷藏",
+    "staple": false
+  },
+  {
+    "id": "M052",
+    "name": "鲤鱼",
+    "category": "水产",
+    "form": "鲜鱼",
+    "storage": "去鳞去内脏冷冻",
+    "staple": false
+  },
+  {
+    "id": "M053",
+    "name": "草鱼",
+    "category": "水产",
+    "form": "鲜鱼",
+    "storage": "去鳞去内脏冷冻",
+    "staple": false
+  },
+  {
+    "id": "M054",
+    "name": "鳜鱼",
+    "category": "水产",
+    "form": "鲜鱼",
+    "storage": "去鳞去内脏冷冻",
+    "staple": false
+  },
+  {
+    "id": "M055",
+    "name": "鲈鱼",
+    "category": "水产",
+    "form": "鲜鱼",
+    "storage": "去鳞去内脏冷冻",
+    "staple": false
+  },
+  {
+    "id": "M056",
+    "name": "胖头鱼头",
+    "category": "水产",
+    "form": "鲜鱼头",
+    "storage": "去鳃清洗后冷冻",
+    "staple": false
+  },
+  {
+    "id": "M057",
+    "name": "虾仁",
+    "category": "水产",
+    "form": "去壳虾仁",
+    "storage": "冷冻保存",
+    "staple": false
+  },
+  {
+    "id": "M058",
+    "name": "大虾",
+    "category": "水产",
+    "form": "鲜虾",
+    "storage": "冷冻保存",
+    "staple": false
+  },
+  {
+    "id": "M059",
+    "name": "海蛎",
+    "category": "水产",
+    "form": "鲜贝",
+    "storage": "清洗后冷藏并尽快食用",
+    "staple": false
+  },
+  {
+    "id": "M060",
+    "name": "海参",
+    "category": "水产",
+    "form": "水发海参",
+    "storage": "冷冻保存",
+    "staple": false
+  },
+  {
+    "id": "M061",
+    "name": "臭鳜鱼",
+    "category": "水产",
+    "form": "发酵鱼",
+    "storage": "按包装冷藏并尽快食用",
+    "staple": false
+  },
+  {
+    "id": "M062",
+    "name": "猪肝",
+    "category": "肉类",
+    "form": "鲜猪肝",
+    "storage": "冷藏并尽快食用",
+    "staple": false
+  },
+  {
+    "id": "M063",
+    "name": "猪腰",
+    "category": "肉类",
+    "form": "鲜猪腰",
+    "storage": "冷藏并尽快食用",
+    "staple": false
+  },
+  {
+    "id": "M064",
+    "name": "生抽",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "开封后阴凉处",
+    "staple": true
+  },
+  {
+    "id": "M065",
+    "name": "老抽",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "开封后阴凉处",
+    "staple": false
+  },
+  {
+    "id": "M066",
+    "name": "料酒",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "阴凉处",
+    "staple": false
+  },
+  {
+    "id": "M067",
+    "name": "香醋",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "阴凉处",
+    "staple": false
+  },
+  {
+    "id": "M068",
+    "name": "米醋",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "阴凉处",
+    "staple": false
+  },
+  {
+    "id": "M069",
+    "name": "蚝油",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "开封后冷藏",
+    "staple": false
+  },
+  {
+    "id": "M070",
+    "name": "豆瓣酱",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "开封后冷藏",
+    "staple": false
+  },
+  {
+    "id": "M071",
+    "name": "豆豉",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "开封后冷藏",
+    "staple": false
+  },
+  {
+    "id": "M072",
+    "name": "甜面酱",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "开封后冷藏",
+    "staple": false
+  },
+  {
+    "id": "M073",
+    "name": "番茄酱",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "开封后冷藏",
+    "staple": false
+  },
+  {
+    "id": "M074",
+    "name": "沙茶酱",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "开封后冷藏",
+    "staple": false
+  },
+  {
+    "id": "M075",
+    "name": "叉烧酱",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "开封后冷藏",
+    "staple": false
+  },
+  {
+    "id": "M076",
+    "name": "食用油",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "阴凉避光",
+    "staple": true
+  },
+  {
+    "id": "M077",
+    "name": "香油",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "阴凉避光",
+    "staple": false
+  },
+  {
+    "id": "M078",
+    "name": "白糖",
+    "category": "调味料",
+    "form": "袋装",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M079",
+    "name": "冰糖",
+    "category": "调味料",
+    "form": "袋装",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M080",
+    "name": "盐",
+    "category": "调味料",
+    "form": "袋装",
+    "storage": "密封防潮",
+    "staple": true
+  },
+  {
+    "id": "M081",
+    "name": "淀粉",
+    "category": "调味料",
+    "form": "袋装",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M082",
+    "name": "花椒",
+    "category": "调味料",
+    "form": "香料",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M083",
+    "name": "干辣椒",
+    "category": "调味料",
+    "form": "香料",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M084",
+    "name": "龙井茶",
+    "category": "调味料",
+    "form": "茶叶",
+    "storage": "密封避光保存",
+    "staple": false
+  },
+  {
+    "id": "M085",
+    "name": "紫菜",
+    "category": "干货",
+    "form": "干紫菜",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M086",
+    "name": "花菜",
+    "category": "蔬菜",
+    "form": "鲜花球",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M087",
+    "name": "西兰花",
+    "category": "蔬菜",
+    "form": "鲜花球",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M088",
+    "name": "包菜",
+    "category": "蔬菜",
+    "form": "叶球",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M089",
+    "name": "鸡翅中",
+    "category": "肉类",
+    "form": "鲜鸡翅",
+    "storage": "冷藏并尽快食用",
+    "staple": false
+  },
+  {
+    "id": "M090",
+    "name": "玉米",
+    "category": "蔬菜",
+    "form": "鲜玉米",
+    "storage": "冷藏并尽快食用",
+    "staple": false
+  },
+  {
+    "id": "M091",
+    "name": "黑胡椒",
+    "category": "调味料",
+    "form": "胡椒碎",
+    "storage": "密封避光保存",
+    "staple": false
+  },
+  {
+    "id": "M092",
+    "name": "小葱",
+    "category": "蔬菜",
+    "form": "香辛蔬菜",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M093",
+    "name": "大葱",
+    "category": "蔬菜",
+    "form": "香辛蔬菜",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M094",
+    "name": "葱",
+    "category": "蔬菜",
+    "form": "香辛蔬菜",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M095",
+    "name": "姜",
+    "category": "蔬菜",
+    "form": "香辛蔬菜",
+    "storage": "阴凉通风处",
+    "staple": false
+  },
+  {
+    "id": "M096",
+    "name": "蒜",
+    "category": "蔬菜",
+    "form": "香辛蔬菜",
+    "storage": "阴凉通风处",
+    "staple": false
+  },
+  {
+    "id": "M097",
+    "name": "洋葱",
+    "category": "蔬菜",
+    "form": "香辛蔬菜",
+    "storage": "阴凉通风处",
+    "staple": false
+  },
+  {
+    "id": "M098",
+    "name": "胡萝卜",
+    "category": "蔬菜",
+    "form": "根茎",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M099",
+    "name": "冬菜",
+    "category": "腌腊",
+    "form": "腌菜",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M100",
+    "name": "芽菜",
+    "category": "腌腊",
+    "form": "腌菜",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M101",
+    "name": "外婆菜",
+    "category": "腌腊",
+    "form": "腌菜",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M102",
+    "name": "泡椒",
+    "category": "腌腊",
+    "form": "瓶装",
+    "storage": "开封后冷藏",
+    "staple": false
+  },
+  {
+    "id": "M103",
+    "name": "剁椒",
+    "category": "腌腊",
+    "form": "瓶装",
+    "storage": "开封后冷藏",
+    "staple": false
+  },
+  {
+    "id": "M104",
+    "name": "红糟",
+    "category": "调味料",
+    "form": "瓶装",
+    "storage": "冷藏保存",
+    "staple": false
+  },
+  {
+    "id": "M105",
+    "name": "葛粉",
+    "category": "主食",
+    "form": "淀粉",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M106",
+    "name": "地瓜粉",
+    "category": "主食",
+    "form": "淀粉",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M107",
+    "name": "粽叶",
+    "category": "其他",
+    "form": "干叶",
+    "storage": "密封防潮",
+    "staple": false
+  },
+  {
+    "id": "M108",
+    "name": "荷叶",
+    "category": "其他",
+    "form": "干叶",
+    "storage": "密封防潮",
+    "staple": false
+  }
+]

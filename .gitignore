@@ -1,0 +1,21 @@
+# 本地配置与数据
+.env
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+fangdong-backup*.json
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~

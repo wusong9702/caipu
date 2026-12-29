@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>八方食单 · 家庭菜谱工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c4513a'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' fill='white'%3E食%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="recipes">
+      <span class="brand-mark">食</span>
+      <span><strong>八方食单</strong><small>家庭菜谱工作台</small></span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <button class="nav-btn active" data-view="recipes">菜谱</button>
+      <button class="nav-btn" data-view="materials">食材库</button>
+      <button class="nav-btn" data-view="pantry">我的冰箱</button>
+      <button class="nav-btn" data-view="plan">三餐计划</button>
+      <button class="nav-btn" data-view="favorites">收藏</button>
+    </nav>
+    <div class="user-area">
+      <button class="icon-btn" id="exportBtn" title="备份我的数据" hidden>备份</button>
+      <button class="login-btn" id="loginBtn">登录</button>
+      <button class="user-btn" id="userBtn" hidden><span id="userName">admin</span><small>账户</small></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">FAMILY RECIPE WORKBOOK</p>
+        <h1>今天想做什么？</h1>
+        <p class="hero-copy">按菜系、食材和餐次找菜。做完点个赞，把更好的改良留下来。</p>
+      </div>
+      <div class="hero-stats">
+        <div><b id="statRecipes">0</b><span>道菜谱</span></div>
+        <div><b id="statMaterials">0</b><span>种食材</span></div>
+        <div><b id="statPantry">0</b><span>样库存</span></div>
+      </div>
+    </section>
+
+    <section id="view-recipes" class="view active">
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="recipeSearch" placeholder="搜索菜名、食材或场景"></label>
+        <select id="categoryFilter"><option value="全部">全部类型</option></select>
+        <select id="difficultyFilter"><option value="全部">全部难度</option><option>新手友好</option><option>有点讲究</option></select>
+        <select id="sortFilter"><option value="default">默认排序</option><option value="match">食材匹配优先</option><option value="time">耗时较短优先</option><option value="name">按菜名</option></select>
+        <button class="btn" data-action="add-recipe">录入菜谱</button>
+      </div>
+      <div class="chips" id="cuisineChips"></div>
+      <div class="section-head"><h2>家常菜谱</h2><span id="recipeCount"></span></div>
+      <div class="recipe-grid" id="recipeGrid"></div>
+      <div class="empty" id="recipeEmpty" hidden>没有找到符合条件的菜谱，换个关键词试试。</div>
+    </section>
+
+    <section id="view-materials" class="view">
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="materialSearch" placeholder="搜索食材、分类或保存方式"></label>
+        <select id="materialCategory"><option value="全部">全部分类</option></select>
+        <button class="btn primary" data-action="add-material">新增食材</button>
+      </div>
+      <div class="section-head"><h2>食材素材库</h2><span id="materialCount"></span></div>
+      <div class="material-grid" id="materialGrid"></div>
+    </section>
+
+    <section id="view-pantry" class="view">
+      <div class="toolbar">
+        <div class="toolbar-note">录入冰箱里现有食材，菜谱会按匹配度重新排序。</div>
+        <button class="btn primary" data-action="add-pantry">添加库存</button>
+      </div>
+      <div class="section-head"><h2>我的冰箱</h2><span id="pantryCount"></span></div>
+      <div class="pantry-list" id="pantryList"></div>
+    </section>
+
+    <section id="view-plan" class="view">
+      <div class="toolbar">
+        <label class="date-box">日期<input type="date" id="planDate"></label>
+        <select id="planMeal"><option>早餐</option><option selected>午餐</option><option>晚餐</option><option>加餐</option></select>
+        <button class="btn primary" data-action="quick-plan">按日期安排</button>
+      </div>
+      <div class="section-head"><h2>三餐计划</h2><span id="planCount"></span></div>
+      <div class="plan-list" id="planList"></div>
+    </section>
+
+    <section id="view-favorites" class="view">
+      <div class="section-head"><h2>我的收藏</h2><span id="favoriteCount"></span></div>
+      <div class="recipe-grid" id="favoriteGrid"></div>
+      <div class="empty" id="favoriteEmpty" hidden>还没有收藏菜谱。去菜谱页点击“收藏”即可。</div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close aria-label="关闭">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
