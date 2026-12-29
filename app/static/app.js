@@ -155,7 +155,7 @@ async function rate(id,rating){
 async function toggleFavorite(id){
   if(!requireLogin())return;try{const r=await api("favorites",{method:"POST",body:{recipe_id:id}});toast(r.favorited?"已收藏":"已取消收藏");await loadData();if($("#modal").classList.contains("open"))openRecipe(id)}catch(err){toast(err.message)}
 }
-async function exportData(){try{const r=await fetch("/api/export",{headers:state.csrf?{"X-CSRF-Token":state.csrf}:{}});if(!r.ok)throw new Error("导出失败");const blob=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fangdong-backup.json";a.click();URL.revokeObjectURL(a.href);toast("备份已导出")}catch(e){toast(e.message)}}
+async function exportData(){try{const r=await fetch("/api/export",{headers:state.csrf?{"X-CSRF-Token":state.csrf}:{}});if(!r.ok)throw new Error("导出失败");const blob=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bafang-caipu-backup.json";a.click();URL.revokeObjectURL(a.href);toast("备份已导出")}catch(e){toast(e.message)}}
 
 document.addEventListener("click",async e=>{
   const close=e.target.closest("[data-close]");if(close){closeModal();return}

@@ -5,7 +5,7 @@ data/
 *.db-wal
 *.db-shm
 *.sqlite3
-fangdong-backup*.json
+bafang-caipu-backup*.json
 
 # Python 缓存
 __pycache__/

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-""" Fang Dong Shi Dan - self-hosted family recipe workbook. """
+""" BaFangCaiPu - self-hosted family recipe workbook. """
 import csv
 import hashlib
 from contextlib import contextmanager
@@ -22,7 +22,7 @@ STATIC_DIR = APP_DIR / "static"
 SEED_DIR = APP_DIR / "seed"
 DATA_DIR = Path(os.environ.get("DATA_DIR", str(APP_DIR / "data")))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
-DB_PATH = DATA_DIR / "fangdong.db"
+DB_PATH = DATA_DIR / "bafang-caipu.db"
 HOST = os.environ.get("HOST", "0.0.0.0")
 PORT = int(os.environ.get("PORT", "8573"))
 ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
@@ -298,7 +298,7 @@ def accessible_recipe(conn, recipe_id, user_id=-1):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "FangDongShiDan/1.0"
+    server_version = "BaFangCaiPu/1.0"
 
     def log_message(self, fmt, *args):
         print("%s - %s" % (self.log_date_time_string(), fmt % args))
@@ -339,7 +339,7 @@ class Handler(BaseHTTPRequestHandler):
             cookie.load(raw)
         except Exception:
             return ""
-        return cookie["fd_session"].value if "fd_session" in cookie else ""
+        return cookie["bc_session"].value if "bc_session" in cookie else ""
 
     def current_user(self):
         token = self.session_token()
@@ -379,24 +379,24 @@ class Handler(BaseHTTPRequestHandler):
 
     def set_session_cookie(self, token, max_age=SESSION_DAYS * 86400):
         cookie = SimpleCookie()
-        cookie["fd_session"] = token
-        cookie["fd_session"]["path"] = "/"
-        cookie["fd_session"]["httponly"] = True
-        cookie["fd_session"]["samesite"] = "Lax"
-        cookie["fd_session"]["max-age"] = max_age
+        cookie["bc_session"] = token
+        cookie["bc_session"]["path"] = "/"
+        cookie["bc_session"]["httponly"] = True
+        cookie["bc_session"]["samesite"] = "Lax"
+        cookie["bc_session"]["max-age"] = max_age
         if SECURE_COOKIE:
-            cookie["fd_session"]["secure"] = True
+            cookie["bc_session"]["secure"] = True
         self._set_cookie = cookie.output(header="").strip()
 
     def clear_session_cookie(self):
         cookie = SimpleCookie()
-        cookie["fd_session"] = ""
-        cookie["fd_session"]["path"] = "/"
-        cookie["fd_session"]["httponly"] = True
-        cookie["fd_session"]["samesite"] = "Lax"
-        cookie["fd_session"]["max-age"] = 0
+        cookie["bc_session"] = ""
+        cookie["bc_session"]["path"] = "/"
+        cookie["bc_session"]["httponly"] = True
+        cookie["bc_session"]["samesite"] = "Lax"
+        cookie["bc_session"]["max-age"] = 0
         if SECURE_COOKIE:
-            cookie["fd_session"]["secure"] = True
+            cookie["bc_session"]["secure"] = True
         self._set_cookie = cookie.output(header="").strip()
 
     def client_ip(self):
@@ -574,7 +574,7 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.dumps({"exported_at": now(), "scope": "current-user", "data": tables}, ensure_ascii=False, indent=2).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Content-Disposition", "attachment; filename=fangdong-backup.json")
+            self.send_header("Content-Disposition", "attachment; filename=bafang-caipu-backup.json")
             self.send_header("Content-Length", str(len(payload)))
             self.end_headers()
             self.wfile.write(payload)
@@ -806,7 +806,7 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     init_db()
     server = ThreadingHTTPServer((HOST, PORT), Handler)
-    print("Fang Dong Shi Dan listening on %s:%s" % (HOST, PORT))
+    print("BaFangCaiPu listening on %s:%s" % (HOST, PORT))
     print("Database:", DB_PATH)
     if INITIAL_PASSWORD:
         print("首次管理员账号: %s" % ADMIN_USER)

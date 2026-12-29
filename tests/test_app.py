@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Integration tests for Fang Dong Shi Dan (standard library only)."""
+"""Integration tests for BaFangCaiPu (standard library only)."""
 import http.cookiejar
 import importlib.util
 import json
@@ -61,7 +61,7 @@ def start_server(tempdir, password=INITIAL_PASSWORD):
     os.environ["ADMIN_PASSWORD"] = password
     os.environ["TRUST_PROXY"] = "false"
     os.environ["SECURE_COOKIE"] = "false"
-    spec = importlib.util.spec_from_file_location("fangdong_server_test", SERVER_PATH)
+    spec = importlib.util.spec_from_file_location("bafang_caipu_server_test", SERVER_PATH)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     module.init_db()

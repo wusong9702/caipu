@@ -6,12 +6,13 @@
 #   2. 极空间 Docker → Compose → 新增项目 →「查询路径」选本目录 → 粘贴本文件；
 #      或在任意 Docker 主机执行：docker compose -f docker-compose.yml up -d
 #   3. 浏览器打开 http://<主机IP>:8573
-#   4. 初始密码会自动生成并打印在容器日志：docker logs fangdong-shidan
+#   4. 初始密码会自动生成并打印在容器日志：docker logs bafang-caipu
 #      首次登录会强制要求修改密码
 # ------------------------------------------------------------
 # 说明：
-#   - ADMIN_PASSWORD 留空是刻意设计：服务端生成随机强密码，不使用默认弱口令。
-#     如需自定义初始密码，把 "" 改成至少 8 位的强密码即可。
+#   - ADMIN_PASSWORD 留空是刻意设计：未设置 .env 时服务端生成随机强密码，不使用默认弱口令。
+#     如需自定义初始密码，在同目录 .env 中设置 ADMIN_PASSWORD（至少 8 位），
+#     可直接用本仓库提供的 .env（本地生成、未上传公开仓库）。
 #   - 数据全部保存在 ./data，备份时复制整个目录（含 -wal/-shm）。
 #   - 端口 8573 需确认未被占用；外网建议经反向代理 + HTTPS 访问。
 #   - 全 HTTPS 反代时把 SECURE_COOKIE 改为 true；位于受信任反代后把
@@ -19,9 +20,9 @@
 # ============================================================
 
 services:
-  fangdong-shidan:
+  bafang-caipu:
     image: python:3.13-alpine
-    container_name: fangdong-shidan
+    container_name: bafang-caipu
     restart: always
     user: "0:0"
     network_mode: bridge
@@ -34,7 +35,7 @@ services:
       PORT: "8573"
       DATA_DIR: /app/data
       ADMIN_USER: admin
-      ADMIN_PASSWORD: ""                 # 留空=自动生成随机初始密码并打印到日志；可填自己的强密码
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}" # 留空=自动生成随机初始密码并打印到日志；可从 .env 读取
       SECURE_COOKIE: "false"             # 全 HTTPS 反代时改为 true
       TRUST_PROXY: "false"               # 受信任反代后改为 true，用于按真实 IP 限流
     volumes:

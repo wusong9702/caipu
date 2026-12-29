@@ -20,10 +20,10 @@
 ## 快速开始
 
 ```bash
-git clone https://github.com/<your-username>/fangdong-shidan.git
-cd fangdong-shidan
+git clone https://github.com/<your-username>/bafang-caipu.git
+cd bafang-caipu
 cp .env.example .env
-# 编辑 .env，把 ADMIN_PASSWORD 改成自己的强密码（至少 8 位）
+# 编辑 .env，把 ADMIN_PASSWORD 改成自己的强密码（至少 8 位；留空则自动生成随机密码）
 docker compose up -d --build
 ```
 
@@ -36,11 +36,11 @@ cd app
 ADMIN_PASSWORD='your-strong-password' DATA_DIR=./data python3 server.py
 ```
 
-不设置 `ADMIN_PASSWORD` 直接运行 Python 时，会自动生成随机初始密码并打印到启动日志，该密码只显示一次；首次登录后仍会强制改密。使用 `compose.yaml` 时 `ADMIN_PASSWORD` 为必填，未设置会拒绝启动。
+不设置 `ADMIN_PASSWORD` 直接运行 Python 时，会自动生成随机初始密码并打印到启动日志，该密码只显示一次；首次登录后仍会强制改密。使用 `compose.yaml` 时 `.env` 中的 `ADMIN_PASSWORD` 为必填，未设置会拒绝启动。
 
-### 单文件直接部署（极空间 / 无需 build / 无需 .env）
+### 单文件直接部署（极空间 / 无需 build / `.env` 可选）
 
-仓库根目录另提供 `docker-compose.yml`，**无需构建镜像、无需 `.env` 文件**，把仓库下载后直接粘贴部署即可：
+仓库根目录另提供 `docker-compose.yml`，**无需构建镜像、`.env` 可选**，把仓库下载后直接粘贴部署即可：
 
 - 极空间 Docker → Compose → 新增项目 →「查询路径」选本仓库目录 → 粘贴 `docker-compose.yml`
 - 其他 Docker 主机：`docker compose -f docker-compose.yml up -d`
@@ -48,10 +48,10 @@ ADMIN_PASSWORD='your-strong-password' DATA_DIR=./data python3 server.py
 该文件使用官方 `python:3.13-alpine` 镜像并只读挂载 `./app`，数据写入 `./data`。`ADMIN_PASSWORD` 默认留空，容器首次启动会生成随机强密码并输出到日志：
 
 ```bash
-docker logs fangdong-shidan | grep 首次初始密码
+docker logs bafang-caipu | grep 首次初始密码
 ```
 
-用它以 `admin` 登录后立即改密；如需自定义初始密码，把 yaml 中的 `ADMIN_PASSWORD: ""` 改为自己的强密码（至少 8 位）。
+用它以 `admin` 登录后立即改密；如需固定初始密码，在同目录 `.env` 中设置 `ADMIN_PASSWORD`（至少 8 位），compose 会自动读取。`.env` 已被 `.gitignore` 排除，**不要把它提交到公开仓库**。
 
 > 两个 Compose 文件的分工：`compose.yaml` 用 `Dockerfile` 构建自包含镜像（推荐标准部署）；`docker-compose.yml` 免构建、粘贴即用（适合 NAS Compose 面板）。
 
@@ -59,11 +59,11 @@ docker logs fangdong-shidan | grep 首次初始密码
 
 | 环境变量 | 默认值 | 说明 |
 |---|---|---|
-| `ADMIN_PASSWORD` | 无 | **必填**（Compose 方式），管理员初始密码，至少 8 位 |
+| `ADMIN_PASSWORD` | 无 | `compose.yaml` 必填（至少 8 位）；`docker-compose.yml` 可选，留空自动生成随机密码，优先从 `.env` 读取 |
 | `ADMIN_USER` | `admin` | 管理员用户名 |
 | `PORT` | `8573` | 监听端口 |
 | `HOST` | `0.0.0.0` | 监听地址 |
-| `DATA_DIR` | `/data`（容器内） | SQLite 数据库目录，数据库文件为 `fangdong.db` |
+| `DATA_DIR` | `/data`（容器内） | SQLite 数据库目录，数据库文件为 `bafang-caipu.db` |
 | `TZ` | `Asia/Shanghai` | 时区 |
 | `SECURE_COOKIE` | `false` | 仅在全程 HTTPS（含反向代理）访问时设为 `true` |
 | `TRUST_PROXY` | `false` | 仅在受信任的反代之后设为 `true`，此时从 `X-Forwarded-For` 取客户端 IP 用于登录限流 |
@@ -98,14 +98,14 @@ server {
 
 ## 备份与升级
 
-- **完整备份**：停止容器后复制整个 `./data` 目录（包含 `fangdong.db` 及 WAL 文件）；只复制 `.db` 单文件可能丢失最近写入。
+- **完整备份**：停止容器后复制整个 `./data` 目录（包含 `bafang-caipu.db` 及 WAL 文件）；只复制 `.db` 单文件可能丢失最近写入。
 - **用户数据导出**：页面右上角「备份」或 `GET /api/export`，导出当前账号可见数据的 JSON 文件。
 - **升级**：备份 `./data` → 拉取/更新代码 → `docker compose up -d --build`。启动时自动执行数据库迁移，不删除已有数据。
 
 ## 目录结构
 
 ```text
-fangdong-shidan/
+bafang-caipu/
 ├── Dockerfile
 ├── compose.yaml          # 标准构建版（Dockerfile 自包含镜像）
 ├── docker-compose.yml    # 直接部署版（免 build / 免 .env，粘贴即用）

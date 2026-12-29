@@ -1,8 +1,8 @@
 services:
-  fangdong-shidan:
+  bafang-caipu:
     build: .
-    image: fangdong-shidan:latest
-    container_name: fangdong-shidan
+    image: bafang-caipu:latest
+    container_name: bafang-caipu
     restart: unless-stopped
     ports:
       - "${PORT:-8573}:8573"

@@ -39,4 +39,4 @@ jobs:
         run: ADMIN_PASSWORD=ci-test-password docker compose config -q
 
       - name: Build Docker image
-        run: docker build -t fangdong-shidan:ci .
+        run: docker build -t bafang-caipu:ci .
