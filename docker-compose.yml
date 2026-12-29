@@ -1,0 +1,49 @@
+# ============================================================
+# 八方食单 · 直接部署版（单文件 Compose，无需 build / 无需 .env）
+# ------------------------------------------------------------
+# 使用方法：
+#   1. 下载或克隆本仓库（需保留 app/ 目录）
+#   2. 极空间 Docker → Compose → 新增项目 →「查询路径」选本目录 → 粘贴本文件；
+#      或在任意 Docker 主机执行：docker compose -f docker-compose.yml up -d
+#   3. 浏览器打开 http://<主机IP>:8573
+#   4. 初始密码会自动生成并打印在容器日志：docker logs fangdong-shidan
+#      首次登录会强制要求修改密码
+# ------------------------------------------------------------
+# 说明：
+#   - ADMIN_PASSWORD 留空是刻意设计：服务端生成随机强密码，不使用默认弱口令。
+#     如需自定义初始密码，把 "" 改成至少 8 位的强密码即可。
+#   - 数据全部保存在 ./data，备份时复制整个目录（含 -wal/-shm）。
+#   - 端口 8573 需确认未被占用；外网建议经反向代理 + HTTPS 访问。
+#   - 全 HTTPS 反代时把 SECURE_COOKIE 改为 true；位于受信任反代后把
+#     TRUST_PROXY 改为 true，以便按真实客户端 IP 做登录限流。
+# ============================================================
+
+services:
+  fangdong-shidan:
+    image: python:3.13-alpine
+    container_name: fangdong-shidan
+    restart: always
+    user: "0:0"
+    network_mode: bridge
+    working_dir: /app
+    ports:
+      - "8573:8573"
+    environment:
+      TZ: Asia/Shanghai
+      HOST: "0.0.0.0"
+      PORT: "8573"
+      DATA_DIR: /app/data
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: ""                 # 留空=自动生成随机初始密码并打印到日志；可填自己的强密码
+      SECURE_COOKIE: "false"             # 全 HTTPS 反代时改为 true
+      TRUST_PROXY: "false"               # 受信任反代后改为 true，用于按真实 IP 限流
+    volumes:
+      - ./app:/app:ro                    # 应用源码与种子数据（只读）
+      - ./data:/app/data                 # SQLite 数据（备份对象，可写）
+    command: ["python", "server.py"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8573/api/health',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

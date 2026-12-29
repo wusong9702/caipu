@@ -38,6 +38,23 @@ ADMIN_PASSWORD='your-strong-password' DATA_DIR=./data python3 server.py
 
 不设置 `ADMIN_PASSWORD` 直接运行 Python 时，会自动生成随机初始密码并打印到启动日志，该密码只显示一次；首次登录后仍会强制改密。使用 `compose.yaml` 时 `ADMIN_PASSWORD` 为必填，未设置会拒绝启动。
 
+### 单文件直接部署（极空间 / 无需 build / 无需 .env）
+
+仓库根目录另提供 `docker-compose.yml`，**无需构建镜像、无需 `.env` 文件**，把仓库下载后直接粘贴部署即可：
+
+- 极空间 Docker → Compose → 新增项目 →「查询路径」选本仓库目录 → 粘贴 `docker-compose.yml`
+- 其他 Docker 主机：`docker compose -f docker-compose.yml up -d`
+
+该文件使用官方 `python:3.13-alpine` 镜像并只读挂载 `./app`，数据写入 `./data`。`ADMIN_PASSWORD` 默认留空，容器首次启动会生成随机强密码并输出到日志：
+
+```bash
+docker logs fangdong-shidan | grep 首次初始密码
+```
+
+用它以 `admin` 登录后立即改密；如需自定义初始密码，把 yaml 中的 `ADMIN_PASSWORD: ""` 改为自己的强密码（至少 8 位）。
+
+> 两个 Compose 文件的分工：`compose.yaml` 用 `Dockerfile` 构建自包含镜像（推荐标准部署）；`docker-compose.yml` 免构建、粘贴即用（适合 NAS Compose 面板）。
+
 ## 配置说明
 
 | 环境变量 | 默认值 | 说明 |
@@ -90,7 +107,8 @@ server {
 ```text
 fangdong-shidan/
 ├── Dockerfile
-├── compose.yaml
+├── compose.yaml          # 标准构建版（Dockerfile 自包含镜像）
+├── docker-compose.yml    # 直接部署版（免 build / 免 .env，粘贴即用）
 ├── .env.example
 ├── .dockerignore
 ├── .gitignore
